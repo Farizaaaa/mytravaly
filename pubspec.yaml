@@ -12,8 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
-  google_sign_in: ^7.2.0
-
+ 
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -21,3 +20,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+        - assets/images/sign_in_background.jpg

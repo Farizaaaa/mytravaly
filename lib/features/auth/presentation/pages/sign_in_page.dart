@@ -1,11 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocConsumer;
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocConsumer, ReadContext;
+import 'package:mytravaly/features/auth/domain/entities/user_entity.dart';
 import 'package:mytravaly/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:mytravaly/features/auth/presentation/bloc/auth_event.dart';
 import 'package:mytravaly/features/auth/presentation/bloc/auth_state.dart';
+import 'package:mytravaly/features/auth/presentation/widgets/common_button.dart';
 import 'package:mytravaly/features/hotel/presentation/pages/home_page.dart';
 
 class SignInPage extends StatelessWidget {
-  const SignInPage({super.key});
+const SignInPage({super.key});
+
+
+
+  //---------------------------------button press handler
+  void toggleSignIn(BuildContext context) {
+    context.read<AuthBloc>().add(GoogleSignInPressed());
+  }
+
+  //---------------------------------navigation to pop up page
+  void goToPopUpPage(BuildContext context, UserEntity user) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => HomePage(user: user)),
+    );
+  }
+
+  //---------------------------------loading progress indicator
+  Widget showLoadingProgress() {
+    return const Center(child: CircularProgressIndicator());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,54 +37,57 @@ class SignInPage extends StatelessWidget {
 
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
+
+
+          //---------------------------------butoon press
           if (state is AuthSuccess) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => HomePage(user: state.user)),
-            );
+            goToPopUpPage(context, state.user);
           }
         },
+
+
         builder: (context, state) {
+
+
+          //-------------------------------------loading
           if (state is AuthLoading) {
-            return const Center(child: CircularProgressIndicator());
+            showLoadingProgress();
           }
+
+
+          //---------------------------------default contenttext: text, onPressed
           return Center(
             child: Padding(
               padding: EdgeInsetsGeometry.symmetric(horizontal: 32.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Welcome!",
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              child: Container(
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/images/background.jpg"),
+                    fit: BoxFit.cover,
                   ),
-                  SizedBox(height: 40),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      // context.read<AuthBloc>().add(GoogleSignInPressed());
-                    },
-                    icon: Image.network(
-                      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg',
-                      height: 24,
-                    ),
-                    label: const Text(
-                      'Sign in with Google',
-                      style: TextStyle(fontSize: 16, color: Colors.black87),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      elevation: 3,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 12,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        side: const BorderSide(color: Colors.grey),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+
+                    //-------------------------welcome text
+                    Text(
+                      "Welcome!",
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                  ),
-                ],
+                    SizedBox(height: 40),
+
+
+                    //------------------------google sign in button
+                    CommonButton(
+                      text: "Sign in with Google",
+                      onPressed: () => toggleSignIn(context),
+                    ),
+                  ],
+                ),
               ),
             ),
           );
