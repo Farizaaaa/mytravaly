@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocConsumer, ReadContext;
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mytravaly/features/auth/domain/entities/user_entity.dart';
 import 'package:mytravaly/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:mytravaly/features/auth/presentation/bloc/auth_event.dart';
 import 'package:mytravaly/features/auth/presentation/bloc/auth_state.dart';
 import 'package:mytravaly/features/auth/presentation/widgets/common_button.dart';
-import 'package:mytravaly/features/hotel/presentation/pages/home_page.dart';
+import 'package:mytravaly/features/hotel/presentation/pages/popular_stays_page.dart';
 
 class SignInPage extends StatelessWidget {
 const SignInPage({super.key});
@@ -19,9 +20,10 @@ const SignInPage({super.key});
 
   //---------------------------------navigation to pop up page
   void goToPopUpPage(BuildContext context, UserEntity user) {
+    
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => HomePage(user: user)),
+      MaterialPageRoute(builder: (_) => PopularStaysPage()),
     );
   }
 
@@ -30,8 +32,13 @@ const SignInPage({super.key});
     return const Center(child: CircularProgressIndicator());
   }
 
+
+ 
+ 
+
   @override
   Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -58,27 +65,50 @@ const SignInPage({super.key});
           //---------------------------------default contenttext: text, onPressed
           return Center(
             child: Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: 32.0),
+              padding: EdgeInsetsGeometry.symmetric(horizontal: 0.0),
               child: Container(
+                height: double.infinity,
+                width: double.infinity,
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage("assets/images/background.jpg"),
+                    image: AssetImage("assets/images/sign_in_background.jpg"),
                     fit: BoxFit.cover,
                   ),
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                 
                   children: [
 
                     //-------------------------welcome text
-                    Text(
-                      "Welcome!",
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Voyago",
+                          style: GoogleFonts.robotoMono(
+                            textStyle: const TextStyle(
+                              fontSize: 34,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blueGrey,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 40),
+                        Text(
+                          "Travel Made Simple, Adventures Made Extraordinary",
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.robotoMono(
+                            textStyle: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blueGrey,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(height: 40),
+                    SizedBox(height: size.height * 0.4),
 
 
                     //------------------------google sign in button

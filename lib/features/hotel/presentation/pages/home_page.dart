@@ -1,9 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:mytravaly/features/auth/domain/entities/user_entity.dart';
 
-class HomePage extends StatelessWidget {
+class HomePageSign extends StatelessWidget {
   final UserEntity user;
-  const HomePage({super.key, required this.user});
+  const HomePageSign({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -13,3 +14,6 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+
+
+

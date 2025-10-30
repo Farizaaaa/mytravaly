@@ -8,10 +8,13 @@ environment:
 
 dependencies:
   bloc: ^9.1.0
+  dio: ^5.9.0
   equatable: ^2.0.7
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
+  google_fonts: ^6.3.2
+  shared_preferences: ^2.5.3
  
 dev_dependencies:
   flutter_test:
@@ -21,4 +24,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-        - assets/images/sign_in_background.jpg
+        - assets/images/
+        - assets/fonts/

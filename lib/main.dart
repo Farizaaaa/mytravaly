@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mytravaly/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:mytravaly/features/auth/domain/repositories/auth_repository.dart';
 import 'package:mytravaly/features/auth/presentation/bloc/auth_bloc.dart';
@@ -17,6 +18,17 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'MyTravaly',
+      theme: ThemeData(
+        textTheme: GoogleFonts.poppinsTextTheme(),
+        // Optionally apply to AppBar too
+        appBarTheme: AppBarTheme(
+          titleTextStyle: GoogleFonts.poppins(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
+        ),
+      ),
       debugShowCheckedModeBanner: false,
       home: BlocProvider(
         create: (_) => AuthBloc(_authRepository),
