@@ -20,7 +20,8 @@ const SignInPage({super.key});
 
   //---------------------------------navigation to pop up page
   void goToPopUpPage(BuildContext context, UserEntity user) {
-    
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => PopularStaysPage()),
@@ -28,10 +29,23 @@ const SignInPage({super.key});
   }
 
   //---------------------------------loading progress indicator
-  Widget showLoadingProgress() {
-    return const Center(child: CircularProgressIndicator());
+  void showLoadingProgress(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Logging in..."),
+        duration: Duration(seconds: 2),
+      ),
+    );
   }
 
+
+  //---------------------------------failure snackbar
+  void showFailureSnackBar(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: Colors.red),
+    );
+  }
 
  
  
@@ -50,78 +64,101 @@ const SignInPage({super.key});
           if (state is AuthSuccess) {
             goToPopUpPage(context, state.user);
           }
-        },
 
-
-        builder: (context, state) {
-
+          //--------------------------------------failure
+          if (state is AuthFailure) {
+            showFailureSnackBar(context, state.message);
+          }
 
           //-------------------------------------loading
           if (state is AuthLoading) {
-            showLoadingProgress();
+            showLoadingProgress(context);
           }
+        },
 
-
-          //---------------------------------default contenttext: text, onPressed
-          return Center(
-            child: Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: 0.0),
-              child: Container(
-                height: double.infinity,
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage("assets/images/sign_in_background.jpg"),
-                    fit: BoxFit.cover,
+        builder: (context, state) {
+          //-------------------------------------loading
+          if (state is AuthLoading) {
+            return Stack(
+              children: [
+                _buildMainContent(size, context),
+                // const Center(child: CircularProgressIndicator()),
+                Container(
+                  color: Colors.black.withValues(alpha: 0.5),
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
                   ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                 
-                  children: [
+              ],
+            );
+          }
 
-                    //-------------------------welcome text
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          "Voyago",
-                          style: GoogleFonts.robotoMono(
-                            textStyle: const TextStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.blueGrey,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 40),
-                        Text(
-                          "Travel Made Simple, Adventures Made Extraordinary",
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.robotoMono(
-                            textStyle: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.blueGrey,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: size.height * 0.4),
-
-
-                    //------------------------google sign in button
-                    CommonButton(
-                      text: "Sign in with Google",
-                      onPressed: () => toggleSignIn(context),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
+          //---------------------------------default contenttext: text, onPressed
+          return _buildMainContent(size, context);
         },
+      ),
+    );
+  }
+
+  Center _buildMainContent(Size size, BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsetsGeometry.symmetric(horizontal: 0.0),
+        child: Container(
+          height: double.infinity,
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/images/sign_in_background.jpg"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+
+            children: [
+
+              //-------------------------welcome text
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "Voyago",
+                    style: GoogleFonts.robotoMono(
+                      textStyle: const TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blueGrey,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 40),
+                  Text(
+                    "Travel Made Simple, Adventures Made Extraordinary",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.robotoMono(
+                      textStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blueGrey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: size.height * 0.4),
+
+
+              //------------------------google sign in button
+              CommonButton(
+                text: "Sign in with Google",
+                onPressed: () => toggleSignIn(context),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
